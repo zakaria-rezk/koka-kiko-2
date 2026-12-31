@@ -180,8 +180,10 @@ def draw_spirals(dr, safe, sp, pen, ok=None):
     dt = ndi.distance_transform_edt(sp['_H'])
     cands = [(xx, yy, dt[yy, xx]) for yy in range(y0, y1, 4) for xx in range(x0, x1, 4) if inside(safe, xx, yy)]
     chosen = [(c[0], c[1]) for c in spread_pick(cands, sp['box'], sp.get('n', 7))]
+    base = sp.get('srad', 12)
+    step = sp.get('sstep', 2)
     for i, (cx, cy) in enumerate(chosen):
-        r = 12 + (i % 3) * 2
+        r = base + (i % 3) * step
         pts = []
         for k in range(90):
             th = k / 90 * 1.6 * 2 * math.pi + i
@@ -199,12 +201,12 @@ SPECS = {
  'koka': [dict(box=(120, 0, 660, 440), hair_seed=(150, 250), face_seed=(345, 180),
                bows=[[(340,4),(412,26),(466,64),(450,96),(400,82),(358,72),(330,46)]], style='wavy', n=7)],
  'kiko': [dict(box=(180, 0, 580, 340), hair_seed=(350, 90), face_seed=(350, 240),
-               style='curly', n=8)],
+               style='curly', n=6, srad=18, sstep=2)],
  'both': [dict(box=(60, 0, 400, 450), hair_seed=(150, 200), face_seed=(250, 160), core_r=3, all_cores=True,
                poly=[(95,335),(104,255),(118,190),(140,120),(168,62),(205,28),(248,14),(292,20),(330,50),(372,96),(396,152),(406,215),(408,272),(400,330),(385,348),(120,348)],
                bows=[[(288,4),(345,22),(392,52),(380,80),(338,68),(302,58),(280,40)]], style='wavy', n=6),
           dict(box=(410, 90, 660, 350), hair_seed=(500, 190), face_seed=(540, 280),
-               style='curly', n=6)],
+               style='curly', n=5, srad=16, sstep=2)],
 }
 
 if __name__ == '__main__':

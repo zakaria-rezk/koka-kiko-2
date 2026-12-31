@@ -28,7 +28,9 @@
     { key: 'f5', img: 'assets/img/faces/face-5.webp', emoji: '🤠', name: 'الاتنين' },
     { key: 'f6', img: 'assets/img/faces/face-6.webp', emoji: '🌸', name: 'كوكا' },
     { key: 'f7', img: 'assets/img/faces/face-7.webp', emoji: '😎', name: 'كيكو' },
-    { key: 'f8', img: 'assets/img/faces/face-8.webp', emoji: '🎓', name: 'كوكا' }
+    { key: 'f8', img: 'assets/img/faces/face-8.webp', emoji: '🎓', name: 'كوكا' },
+    { key: 'f9', img: 'assets/img/koka-cut.webp', emoji: '🎀', name: 'كوكا', cut: true },
+    { key: 'f10', img: 'assets/img/kiko-cut.webp', emoji: '🤠', name: 'كيكو', cut: true }
   ];
 
   /* ---------------- toast ---------------- */
@@ -108,7 +110,7 @@
         b.innerHTML = `
           <span class="mcard__inner">
             <span class="mcard__face mcard__back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z" fill="currentColor"/></svg></span>
-            <span class="mcard__face mcard__front">
+            <span class="mcard__face mcard__front${card.cut ? ' mcard__front--cut' : ''}">
               <img src="${card.img}" alt="${card.name}" loading="lazy">
             </span>
           </span>`;
@@ -512,7 +514,7 @@
       star: { file: 'assets/img/color-star.png', name: 'نجمة' }
     };
     let color = PALETTE[0];
-    let page = 'rocket';
+    let page = 'koka';
     let img = null;
     let mode = 'fill';
     let painting = false;
@@ -546,29 +548,55 @@
       im.src = PAGES[name].file;
     }
 
+    function isInk(d, i) {
+      return d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114 < 150;
+    }
+
+    // لو الإصبع وقع على الخط نفسه، نلاقي أقرب بكسل مفتوح جنبه (مسافة صغيرة بس) ونصب من هناك
+    function nearestOpen(d, w, h, sx, sy) {
+      if (!isInk(d, (sy * w + sx) * 4)) return sy * w + sx;
+      for (let r = 1; r <= 2; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+            const x = sx + dx, y = sy + dy;
+            if (x < 0 || y < 0 || x >= w || y >= h) continue;
+            const q = y * w + x;
+            if (!isInk(d, q * 4)) return q;
+          }
+        }
+      }
+      return -1;
+    }
+
     function floodFill(sx, sy, hex) {
       const w = cv.width, h = cv.height;
+      sx = Math.max(0, Math.min(w - 1, Math.round(sx) || 0));
+      sy = Math.max(0, Math.min(h - 1, Math.round(sy) || 0));
       const data = ctx.getImageData(0, 0, w, h);
       const d = data.data;
-      const start = (sy * w + sx) * 4;
+      const startPx = nearestOpen(d, w, h, sx, sy);
+      if (startPx < 0) return;
+      const start = startPx * 4;
       const t0 = d[start], t1 = d[start + 1], t2 = d[start + 2];
       const [r, g, b] = hexToRgb(hex);
       if (Math.abs(t0 - r) < 6 && Math.abs(t1 - g) < 6 && Math.abs(t2 - b) < 6) return;
       const tol = 62;
       const seen = new Uint8Array(w * h);
-      const stack = [sy * w + sx];
+      const stack = [startPx];
+      seen[startPx] = 1;
       while (stack.length) {
         const p = stack.pop();
-        if (seen[p]) continue;
-        seen[p] = 1;
+        if (!(p >= 0 && p < w * h)) continue;
         const i = p * 4;
         if (Math.abs(d[i] - t0) > tol || Math.abs(d[i + 1] - t1) > tol || Math.abs(d[i + 2] - t2) > tol) continue;
         d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255;
         const x = p % w, y = (p - x) / w;
-        if (x > 0) stack.push(p - 1);
-        if (x < w - 1) stack.push(p + 1);
-        if (y > 0) stack.push(p - w);
-        if (y < h - 1) stack.push(p + w);
+        let q;
+        if (x > 0) { q = p - 1; if (!seen[q]) { seen[q] = 1; stack.push(q); } }
+        if (x < w - 1) { q = p + 1; if (!seen[q]) { seen[q] = 1; stack.push(q); } }
+        if (y > 0) { q = p - w; if (!seen[q]) { seen[q] = 1; stack.push(q); } }
+        if (y < h - 1) { q = p + w; if (!seen[q]) { seen[q] = 1; stack.push(q); } }
       }
       ctx.putImageData(data, 0, 0);
     }
@@ -658,7 +686,7 @@
       }
     });
 
-    load('rocket');
+    load('koka');
     return {};
   })();
 })();

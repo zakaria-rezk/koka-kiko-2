@@ -210,6 +210,14 @@ svg{display:block}
   font-size:.75rem; font-weight:700; color:var(--ink-soft);
 }
 .hero__scroll svg{width:22px; height:22px; animation:bob 2s ease-in-out infinite}
+
+/* ---- floating cut-out faces ---- */
+.hero__faces{display:flex; justify-content:center; align-items:flex-end; gap:clamp(28px,9vw,110px); margin:clamp(6px,1.6vw,18px) 0 clamp(2px,1vw,10px); position:relative; z-index:4}
+.facecut{width:clamp(96px,26vw,186px); height:auto; filter:drop-shadow(0 14px 18px rgba(43,33,64,.22)); animation:floatUp 8s ease-in-out infinite; will-change:transform}
+.facecut--koka{transform-origin:50% 90%; animation-delay:-1.2s}
+.facecut--kiko{transform-origin:50% 90%; animation-delay:-4.4s; width:clamp(88px,24vw,172px)}
+@media (prefers-reduced-motion:reduce){.facecut{animation:none}}
+
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ---------- section heading ---------- */
@@ -308,6 +316,8 @@ svg{display:block}
 .mcard__back svg{width:38%; height:auto}
 .mcard__front{transform:rotateY(180deg); background:#fff; border:3px solid #fff}
 .mcard__front img{width:100%; height:100%; object-fit:cover}
+.mcard__front--cut{background:linear-gradient(160deg,#FFF3D6,#FFE3EC)}
+.mcard__front--cut img{object-fit:contain; padding:4%; filter:drop-shadow(0 4px 6px rgba(43,33,64,.18))}
 .mcard.is-done .mcard__front{box-shadow:0 0 0 4px var(--mint)}
 
 .puzzle{position:relative; display:grid; gap:4px; width:min(100%,430px); aspect-ratio:1; margin-inline:auto; background:#fff; padding:6px; border-radius:var(--r-m); box-shadow:var(--shadow-m)}

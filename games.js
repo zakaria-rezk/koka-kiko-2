@@ -26,7 +26,9 @@
     { key: 'f3', img: 'assets/img/faces/face-3.webp', emoji: '🤗', name: 'حضن' },
     { key: 'f4', img: 'assets/img/faces/face-4.webp', emoji: '😄', name: 'كيكو' },
     { key: 'f5', img: 'assets/img/faces/face-5.webp', emoji: '🤠', name: 'الاتنين' },
-    { key: 'f6', img: 'assets/img/faces/face-6.webp', emoji: '🌸', name: 'كوكا' }
+    { key: 'f6', img: 'assets/img/faces/face-6.webp', emoji: '🌸', name: 'كوكا' },
+    { key: 'f7', img: 'assets/img/faces/face-7.webp', emoji: '😎', name: 'كيكو' },
+    { key: 'f8', img: 'assets/img/faces/face-8.webp', emoji: '🎓', name: 'كوكا' }
   ];
 
   /* ---------------- toast ---------------- */
@@ -147,10 +149,10 @@
 
     $('#memReset').addEventListener('click', build);
     $('#memLevel').addEventListener('click', (e) => {
-      level = level === 4 ? 6 : 4;
+      level = level === 4 ? 8 : 4;
       e.currentTarget.textContent = level === 4 ? 'مستوى أصعب' : 'مستوى أسهل';
       build();
-      toast(level === 6 ? 'ستة أزواج… يلا!' : 'أربعة أزواج');
+      toast(level === 8 ? 'تمانية أزواج… يلا!' : 'أربعة أزواج');
     });
     build();
     return { build };

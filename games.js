@@ -504,12 +504,15 @@
     const pageName = $('#colorPageName');
     const PALETTE = ['#FF6B8A', '#FFC93C', '#4EE1B0', '#6C7BFF', '#A96BFF', '#FF8A3D', '#2FBF71', '#F5E8CE', '#8B5E3C', '#080a24', '#FFFFFF'];
     const PAGES = {
+      koka: { file: 'assets/img/color/koka.png', name: 'كوكا' },
+      kiko: { file: 'assets/img/color/kiko.png', name: 'كيكو' },
+      both: { file: 'assets/img/color/both.png', name: 'الاتنين' },
       rocket: { file: 'assets/img/color-rocket.png', name: 'صاروخ' },
       fish: { file: 'assets/img/color-fish.png', name: 'سمكة' },
       star: { file: 'assets/img/color-star.png', name: 'نجمة' }
     };
     let color = PALETTE[0];
-    let page = 'rocket';
+    let page = 'koka';
     let img = null;
     let mode = 'fill';
     let painting = false;
@@ -655,7 +658,7 @@
       }
     });
 
-    load('rocket');
+    load('koka');
     return {};
   })();
 })();

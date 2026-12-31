@@ -20,6 +20,15 @@
     { key: 'dream', img: 'assets/img/scene-dream.webp', emoji: '🎈', name: 'حلم' }
   ];
 
+  const FACES = [
+    { key: 'f1', img: 'assets/img/faces/face-1.webp', emoji: '🤠', name: 'كيكو' },
+    { key: 'f2', img: 'assets/img/faces/face-2.webp', emoji: '🎀', name: 'كوكا' },
+    { key: 'f3', img: 'assets/img/faces/face-3.webp', emoji: '🤗', name: 'حضن' },
+    { key: 'f4', img: 'assets/img/faces/face-4.webp', emoji: '😄', name: 'كيكو' },
+    { key: 'f5', img: 'assets/img/faces/face-5.webp', emoji: '🤠', name: 'الاتنين' },
+    { key: 'f6', img: 'assets/img/faces/face-6.webp', emoji: '🌸', name: 'كوكا' }
+  ];
+
   /* ---------------- toast ---------------- */
   let toastEl = null;
   let toastTimer = 0;
@@ -81,7 +90,7 @@
     }
 
     function build() {
-      const picks = shuffle(SCENES.slice()).slice(0, level);
+      const picks = shuffle(FACES.slice()).slice(0, level);
       deck = shuffle(picks.concat(picks).map((s, i) => ({ ...s, uid: i })));
       open = []; lock = false; moves = 0; found = 0;
       movesEl.textContent = '0';
@@ -328,15 +337,15 @@
     function draw(dt) {
       // sky
       const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#0d1040');
-      g.addColorStop(1, '#241465');
+      g.addColorStop(0, '#DFF6FF');
+      g.addColorStop(1, '#B7E9FF');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       for (const s of stars) {
-        ctx.globalAlpha = s.a;
-        ctx.fillStyle = '#fff6e5';
+        ctx.globalAlpha = s.a * 0.5;
+        ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r * 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -347,16 +356,22 @@
         ctx.translate(it.x, it.y);
         ctx.rotate(it.rot);
         if (it.type === 'bomb') {
-          ctx.fillStyle = '#2b1b4d';
-          ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#FF6B8A'; ctx.lineWidth = 3; ctx.stroke();
-          ctx.fillStyle = '#FF6B8A';
-          ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+          // gray rain cloud
+          ctx.fillStyle = '#B9C4D6';
+          ctx.beginPath();
+          ctx.arc(-it.r * 0.5, 0, it.r * 0.6, 0, Math.PI * 2);
+          ctx.arc(it.r * 0.45, -it.r * 0.1, it.r * 0.7, 0, Math.PI * 2);
+          ctx.arc(0, -it.r * 0.4, it.r * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#8FA0B8'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-it.r * 0.4, it.r * 0.5); ctx.lineTo(-it.r * 0.5, it.r * 0.9);
+          ctx.moveTo(it.r * 0.1, it.r * 0.5); ctx.lineTo(0, it.r * 0.95); ctx.stroke();
         } else if (it.type === 'moon') {
-          ctx.fillStyle = '#FFF6E5';
-          ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#241465';
-          ctx.beginPath(); ctx.arc(it.r * 0.42, -it.r * 0.2, it.r * 0.85, 0, Math.PI * 2); ctx.fill();
+          // balloon
+          ctx.fillStyle = '#FF9EC4';
+          ctx.beginPath(); ctx.ellipse(0, 0, it.r * 0.85, it.r, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#2B2140'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, it.r); ctx.lineTo(0, it.r * 1.5); ctx.stroke();
         } else {
           const sg = ctx.createLinearGradient(-it.r, -it.r, it.r, it.r);
           sg.addColorStop(0, '#FFE58A');
@@ -374,8 +389,8 @@
       ctx.save();
       ctx.translate(basketX, by);
       const bg = ctx.createLinearGradient(0, -40, 0, 70);
-      bg.addColorStop(0, '#FFC93C');
-      bg.addColorStop(1, '#E08A2B');
+      bg.addColorStop(0, '#FFC53D');
+      bg.addColorStop(1, '#FFAF00');
       ctx.fillStyle = bg;
       ctx.beginPath();
       ctx.moveTo(-bw / 2, 0);

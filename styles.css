@@ -346,6 +346,8 @@ svg{display:block}
 .page-btn{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:#fff; box-shadow:var(--shadow-s)}
 .page-btn svg{width:22px; height:22px}
 .page-btn.is-active{background:var(--sky); color:#fff}
+.page-btn--face{background-size:cover; background-position:50% 50%; background-repeat:no-repeat; background-color:#fff; overflow:hidden}
+.page-btn--face.is-active{box-shadow:0 0 0 3px var(--sky), var(--shadow-s)}
 .swatches{display:flex; gap:7px; flex-wrap:wrap}
 .swatch{width:32px; height:32px; border-radius:50%; border:3px solid #fff; box-shadow:0 3px 10px -4px rgba(43,33,64,.4); transition:transform .2s var(--ease)}
 .swatch.is-active{transform:scale(1.18); box-shadow:0 0 0 3px var(--ink)}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كوكا وكيكو — عالم ملوّن وألعاب</title>
+<meta name="description" content="كوكا وكيكو: صورنا، عالمنا، وأربع ألعاب نلعبها باللمس — ذاكرة، بازل، اجمع النجوم، وتلوين.">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="assets/fonts/baloo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كوكا وكيكو">
+<meta property="og:description" content="صورنا، عالمنا، وأربع ألعاب نلعبها باللمس.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand__sun" aria-hidden="true"></span>
+    <span>كوكا وكيكو</span>
+  </a>
+  <div class="topbar__right">
+    <div class="stars-pill" id="starPill" title="نجومكم">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z" fill="currentColor"/></svg>
+      <span id="starCount">0</span>
+    </div>
+    <a class="btn btn--mini" href="#games">العب</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__sky" aria-hidden="true">
+      <span class="cloud cloud--1"></span>
+      <span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span>
+      <span class="sun"></span>
+      <svg class="balloon balloon--1" viewBox="0 0 60 90" aria-hidden="true"><ellipse cx="30" cy="28" rx="22" ry="26" fill="#FF6B6B"/><path d="M30 54l-5 7h10z" fill="#FF6B6B"/><path d="M30 61c6 8-6 12 0 20" stroke="#2B2140" stroke-width="1.6" fill="none"/></svg>
+      <svg class="balloon balloon--2" viewBox="0 0 60 90" aria-hidden="true"><ellipse cx="30" cy="28" rx="22" ry="26" fill="#A78BFA"/><path d="M30 54l-5 7h10z" fill="#A78BFA"/><path d="M30 61c6 8-6 12 0 20" stroke="#2B2140" stroke-width="1.6" fill="none"/></svg>
+      <span class="star-doodle star-doodle--1">✦</span>
+      <span class="star-doodle star-doodle--2">✧</span>
+    </div>
+
+    <div class="hero__inner">
+      <p class="hero__kicker">أهلاً بيكم في عالم</p>
+      <h1 class="hero__title">
+        <span class="w w--koka">كوكا</span>
+        <span class="w w--amp">و</span>
+        <span class="w w--kiko">كيكو</span>
+      </h1>
+      <p class="hero__sub">صورنا، عالمنا، وألعاب نلعبها باللمس</p>
+      <a class="btn btn--big magnetic" href="#games">
+        <span>يلا نلعب</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <div class="polaroids" aria-label="صورنا">
+        <figure class="pol pol--1"><span class="pol__tape"></span><img src="assets/img/album/real-1.webp" alt="كوكا وكيكو"></figure>
+        <figure class="pol pol--2"><span class="pol__tape"></span><img src="assets/img/album/real-4.webp" alt="كوكا"></figure>
+        <figure class="pol pol--3"><span class="pol__tape"></span><img src="assets/img/album/real-9.webp" alt="كيكو"></figure>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#photos" aria-label="انزل تحت">
+      <span>انزل</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ================= PHOTOS ================= -->
+  <section class="photos" id="photos">
+    <div class="wrap">
+      <header class="shead">
+        <p class="shead__kicker">صورنا</p>
+        <h2 class="shead__title">لحظاتنا <span class="hl">زي ما هي</span></h2>
+        <p class="shead__lead">اسحب بالجنب، ودوس على أي صورة تكبر.</p>
+      </header>
+    </div>
+    <div class="rail" id="albumRail"></div>
+  </section>
+
+  <!-- ================= GAMES ================= -->
+  <section class="games" id="games">
+    <div class="wrap">
+      <header class="shead shead--center">
+        <p class="shead__kicker">غرفة الألعاب</p>
+        <h2 class="shead__title">أربع ألعاب <span class="hl">بإيدك</span></h2>
+        <p class="shead__lead">مفيش تسجيل ومفيش إعدادات. دوس وابدأ.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="الألعاب">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="9" y="7" width="11" height="14" rx="3" fill="currentColor" opacity=".2"/><path d="M12.2 10.6l1.1 2.3 2.5.3-1.8 1.7.5 2.4-2.3-1.2-2.3 1.2.5-2.4-1.8-1.7 2.5-.3z" fill="currentColor"/></svg>
+          ذاكرة
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="puzzle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5a2.2 2.2 0 0 1 4.4 0c0 .8-.4 1.2-.4 1.9 0 .5.4.8 1 .8h2.6c.8 0 1.4.6 1.4 1.4v2.8c0 .6.3 1 .8 1 .7 0 1.1-.4 1.9-.4a2.2 2.2 0 0 1 0 4.4c-.8 0-1.2-.4-1.9-.4-.5 0-.8.4-.8 1v2.6c0 .8-.6 1.4-1.4 1.4H15c-.6 0-1-.3-1-.8 0-.7.4-1.1.4-1.9a2.2 2.2 0 0 0-4.4 0c0 .8.4 1.2.4 1.9 0 .5-.4.8-1 .8H5.4A1.4 1.4 0 0 1 4 18.6v-2.8c0-.6-.3-1-.8-1-.7 0-1.1.4-1.9.4a2.2 2.2 0 0 1 0-4.4c.8 0 1.2.4 1.9.4.5 0 .8-.4.8-1V7.6c0-.8.6-1.4 1.4-1.4h2.6c.6 0 1-.3 1-.8 0-.7-.4-1.1-.4-1.9z" fill="currentColor"/></svg>
+          بازل
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="catch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.8 6.1 21l1.2-6.6-4.9-4.6 6.7-.9z" fill="currentColor"/></svg>
+          اجمع النجوم
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="color">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1-.8-1.4-.8-2.3 0-.9.7-1.5 1.6-1.5h1.6A4.8 4.8 0 0 0 21 10.7C21 6.4 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.4" cy="9" r="1.5" fill="currentColor"/><circle cx="12" cy="7.4" r="1.5" fill="currentColor"/><circle cx="15.6" cy="9" r="1.5" fill="currentColor"/><circle cx="7.6" cy="13" r="1.5" fill="currentColor"/></svg>
+          تلوين
+        </button>
+      </div>
+
+      <div class="panel is-active" id="panel-memory" role="tabpanel">
+        <div class="panel__head">
+          <div>
+            <h3>لعبة الذاكرة</h3>
+            <p>اقلب كرتين. لو الصورتين زي بعض، يبقوا بتوعك.</p>
+          </div>
+          <div class="hud">
+            <span class="hud__item">حركات <b id="memMoves">0</b></span>
+            <span class="hud__item">أزواج <b id="memPairs">0</b>/<span id="memTotal">4</span></span>
+          </div>
+        </div>
+        <div class="memgrid" id="memGrid"></div>
+        <div class="panel__foot">
+          <button class="mini" id="memReset">من الأول</button>
+          <button class="mini mini--alt" id="memLevel">مستوى أصعب</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-puzzle" role="tabpanel">
+        <div class="panel__head">
+          <div>
+            <h3>بازل الصور</h3>
+            <p>دوس على قطعتين يتبدلوا مكانهم، لحد ما الصورة ترجع.</p>
+          </div>
+          <div class="hud"><span class="hud__item">حركات <b id="puzMoves">0</b></span></div>
+        </div>
+        <div class="puzzle" id="puzzle" aria-label="بازل"></div>
+        <div class="panel__foot">
+          <button class="mini" id="puzPeek">شوف الصورة</button>
+          <button class="mini" id="puzShuffle">خلط تاني</button>
+          <button class="mini mini--alt" id="puzLevel">3×3</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-catch" role="tabpanel">
+        <div class="panel__head">
+          <div>
+            <h3>اجمع النجوم</h3>
+            <p>حرّك السلة بإيدك والنجوم هتنزل. ٤٥ ثانية بس.</p>
+          </div>
+          <div class="hud">
+            <span class="hud__item">نجوم <b id="catchScore">0</b></span>
+            <span class="hud__item">وقت <b id="catchTime">45</b></span>
+          </div>
+        </div>
+        <div class="catchbox">
+          <canvas id="catchCanvas" width="720" height="900" aria-label="لعبة جمع النجوم"></canvas>
+          <div class="catchbox__overlay" id="catchOverlay">
+            <button class="btn btn--big" id="catchStart">ابدأ اللعب</button>
+            <p>اسحب صباعك في أي مكان… السلة تتبعك.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-color" role="tabpanel">
+        <div class="panel__head">
+          <div>
+            <h3>تلوين</h3>
+            <p>اختار لون ودوس على أي حتة في الرسمة.</p>
+          </div>
+          <div class="hud"><span class="hud__item" id="colorPageName">صاروخ</span></div>
+        </div>
+        <div class="colorbar">
+          <div class="colorbar__row">
+            <div class="pages" id="colorPages">
+              <button class="page-btn is-active" data-page="rocket" aria-label="صاروخ">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3 3 4.4 6.6 4.4 10v4H7.6v-4c0-3.4 1.4-7 4.4-10z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.4" r="1.8" fill="currentColor"/><path d="M7.6 12.6L4.8 16v2l2.8-1M16.4 12.6L19.2 16v2l-2.8-1M10.4 17.4l1.6 4 1.6-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="page-btn" data-page="fish" aria-label="سمكة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.6-3.6 5.6-5.4 9-5.4 3.6 0 6.4 2.2 7.8 5.4-1.4 3.2-4.2 5.4-7.8 5.4-3.4 0-6.4-1.8-9-5.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.8 12l2.4-3.2v6.4z" fill="currentColor"/><circle cx="8" cy="10.6" r="1.4" fill="currentColor"/></svg>
+              </button>
+              <button class="page-btn" data-page="star" aria-label="نجمة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.8 6.1 21l1.2-6.6-4.9-4.6 6.7-.9z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </button>
+            </div>
+            <div class="tools">
+              <button class="tool is-active" id="toolFill" aria-label="تلوين بالضغط">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l6.2-6.2 4.8 4.8L11 17.3a2.6 2.6 0 0 1-3.7 0l-1.3-1.3a2.5 2.5 0 0 1 0-3.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M18.5 15.4c1.1 1.5 1.7 2.5 1.7 3.3a1.7 1.7 0 0 1-3.4 0c0-.8.6-1.8 1.7-3.3z" fill="currentColor"/></svg>
+                تلوين
+              </button>
+              <button class="tool" id="toolBrush" aria-label="قلم رسم">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 9.6-9.6a2.1 2.1 0 0 0-3-3L5.5 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.6 7.6l2.4 2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+                قلم
+              </button>
+            </div>
+          </div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="colorcanvas">
+          <canvas id="colorCanvas" width="760" height="1013" aria-label="لوحة التلوين"></canvas>
+        </div>
+        <div class="panel__foot">
+          <button class="mini" id="colorClear">امسح الكل</button>
+          <button class="mini mini--alt" id="colorSave">احفظ رسمتك</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORLD ================= -->
+  <section class="world" id="world">
+    <div class="wrap">
+      <header class="shead shead--row">
+        <div>
+          <p class="shead__kicker">عالمنا</p>
+          <h2 class="shead__title">عوالم <span class="hl">نتخيلها</span></h2>
+        </div>
+        <p class="shead__hint">اسحب بالجنب ←</p>
+      </header>
+    </div>
+    <div class="rail rail--scenes" id="rail">
+      <button class="scene" data-scene="pharaohs" data-title="فراعنة النيل" data-caption="طوق ذهبي وقبعة نمس في معبد مليان هيروغليفية.">
+        <img src="assets/img/scene-pharaohs.webp" alt="فراعنة النيل" loading="lazy">
+        <span class="scene__label">فراعنة النيل</span>
+      </button>
+      <button class="scene" data-scene="heroes" data-title="أبطال خارقين" data-caption="كاب وهيكل على الصدر، وسطح عالي فوق مدينة عند الغروب.">
+        <img src="assets/img/scene-heroes.webp" alt="أبطال خارقين" loading="lazy">
+        <span class="scene__label">أبطال خارقين</span>
+      </button>
+      <button class="scene" data-scene="space" data-title="رواد الفضاء" data-caption="بدل لامع، قمر صغير تحت رجليهم، وكوكب كبير وراهم.">
+        <img src="assets/img/scene-space.webp" alt="رواد الفضاء" loading="lazy">
+        <span class="scene__label">رواد الفضاء</span>
+      </button>
+      <button class="scene" data-scene="fantasy" data-title="مملكة الفانتازيا" data-caption="فارس صغير، ساحرة صغيرة، ودراجون ودود.">
+        <img src="assets/img/scene-fantasy.webp" alt="مملكة الفانتازيا" loading="lazy">
+        <span class="scene__label">مملكة الفانتازيا</span>
+      </button>
+      <button class="scene" data-scene="underwater" data-title="عالم تحت الماء" data-caption="سمك ودود، شعاب ملوّنة، ونور جاي من فوق.">
+        <img src="assets/img/scene-underwater.webp" alt="عالم تحت الماء" loading="lazy">
+        <span class="scene__label">عالم تحت الماء</span>
+      </button>
+      <button class="scene" data-scene="dream" data-title="رحلة حلم" data-caption="بالون على شكل هلال، ومملكة حكايات تحتيهم وقت الغروب.">
+        <img src="assets/img/scene-dream.webp" alt="رحلة حلم" loading="lazy">
+        <span class="scene__label">رحلة حلم</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= LOVE ================= -->
+  <section class="love">
+    <div class="wrap love__inner">
+      <p class="love__kicker">آخر حاجة</p>
+      <h2>الموقع ده اتعمل مخصوص ليكم</h2>
+      <p>دوس على القلب… وشوف إيه اللي يحصل.</p>
+      <button class="heartbtn magnetic" id="heartBtn" aria-label="دوس على القلب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.4-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z" fill="currentColor"/></svg>
+      </button>
+      <p class="love__from">من بابا ❤️</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>كوكا وكيكو</p>
+    <p class="foot__small">اتعمل بحب · كل الألعاب شغالة على الموبايل</p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" id="lbClose" aria-label="اقفل">✕</button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption>
+      <h3 id="lbTitle"></h3>
+      <p id="lbCap"></p>
+      <button class="mini lb__toggle" id="lbToggle" hidden>شوفها كرتون</button>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="games.js" defer></script>
+</body>
+</html>

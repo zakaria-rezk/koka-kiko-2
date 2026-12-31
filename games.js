@@ -512,7 +512,7 @@
       star: { file: 'assets/img/color-star.png', name: 'نجمة' }
     };
     let color = PALETTE[0];
-    let page = 'koka';
+    let page = 'rocket';
     let img = null;
     let mode = 'fill';
     let painting = false;
@@ -658,7 +658,7 @@
       }
     });
 
-    load('koka');
+    load('rocket');
     return {};
   })();
 })();

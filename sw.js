@@ -1,4 +1,4 @@
-const CACHE = 'kk2-v1';
+const CACHE = 'kk2-v2';
 const CORE = [
   '/', '/index.html', '/styles.css', '/app.js', '/games.js', '/manifest.json',
   '/assets/fonts.css', '/assets/fonts/baloo-arabic.woff2', '/assets/fonts/baloo-latin.woff2',
@@ -8,8 +8,6 @@ const CORE = [
   '/assets/img/album/real-4.webp', '/assets/img/album/real-5.webp', '/assets/img/album/real-6.webp',
   '/assets/img/album/real-7.webp', '/assets/img/album/real-8.webp', '/assets/img/album/real-9.webp',
   '/assets/img/album/cartoon-1.webp',
-  '/assets/img/scene-pharaohs.webp', '/assets/img/scene-heroes.webp', '/assets/img/scene-space.webp',
-  '/assets/img/scene-fantasy.webp', '/assets/img/scene-underwater.webp', '/assets/img/scene-dream.webp',
   '/assets/img/color-rocket.png', '/assets/img/color-fish.png', '/assets/img/color-star.png'
 ];
 self.addEventListener('install', (e) => {

@@ -17,7 +17,8 @@
     { key: 'space', img: 'assets/img/scene-space.webp', emoji: '🚀', name: 'فضاء' },
     { key: 'fantasy', img: 'assets/img/scene-fantasy.webp', emoji: '🐉', name: 'فانتازيا' },
     { key: 'underwater', img: 'assets/img/scene-underwater.webp', emoji: '🐠', name: 'بحر' },
-    { key: 'dream', img: 'assets/img/scene-dream.webp', emoji: '🎈', name: 'حلم' }
+    { key: 'dream', img: 'assets/img/scene-dream.webp', emoji: '🎈', name: 'هلال' },
+    { key: 'party', img: 'assets/img/scene-party.webp', emoji: '🎉', name: 'حفلة' }
   ];
 
   const FACES = [
